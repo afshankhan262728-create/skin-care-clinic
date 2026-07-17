@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAura | Dr. Yasir Munir</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           ULTRA-PREMIUM CYBER-AESTHETIC CLINIC THEME
+           ========================================== */
+        :root {
+            --bg-deep: #050811;
+            --bg-surface: rgba(16, 22, 39, 0.6);
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --accent-cyan: #00f2fe;
+            --accent-magenta: #ff007f;
+            --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.04) 0%, transparent 40%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.3);
+            border-radius: 4px;
+        }
+
+        section {
+            padding: 120px 8% 80px 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* Global Header Typography */
+        h2.section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        h2.section-title span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            line-height: 1.6;
+        }
+
+        /* Premium Floating Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(5, 8, 17, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-cyan);
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active { color: var(--text-primary); }
+        .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+
+        /* Cart Utility Badge */
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .cart-icon-wrapper:hover { color: var(--accent-cyan); }
+        .cart-badge {
+            position: absolute;
+            top: -8px; right: -12px;
+            background: var(--accent-magenta);
+            color: white; font-size: 0.7rem; font-weight: 700;
+            padding: 2px 6px; border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-magenta);
+        }
+
+        .btn-nav {
+            background: var(--accent-gradient);
+            color: #fff !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.25);
+        }
+
+        /* HERO STYLES */
+        #home { padding-top: 160px; }
+        .hero-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-content .badge {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--accent-cyan);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(45deg, var(--accent-cyan), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .hero-display-box {
+            border: 1px solid var(--border-glow);
+            border-radius: 30px;
+            height: 400px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .hero-display-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--accent-gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 30px rgba(0, 242, 254, 0.3);
+            transition: 0.4s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 242, 254, 0.5);
+        }
+
+        /* 4 PREMIUM EXPERT BLOCKS GRID */
+        .expert-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .expert-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            cursor: pointer;
+        }
+        .expert-card i {
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            display: inline-block;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+        .expert-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+        .expert-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .expert-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        /* DOCTOR SECTION STYLES */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .doctor-images-container {
+            width: 100%;
+        }
+        .doctor-neon-frame {
+            width: 100%;
+            height: 480px;
+            background: linear-gradient(145deg, #0d1527, #132244);
+            border-radius: 32px;
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .doctor-neon-frame::after {
+            content: '';
+            position: absolute;
+            width: 150%; height: 150%;
+            background: conic-gradient(from 0deg, transparent 20%, var(--accent-cyan), transparent 60%);
+            animation: rotateGlow 8s linear infinite;
+            opacity: 0.25;
+        }
+        .doctor-inner-box {
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            background: #090f1d;
+            border-radius: 29px;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .doctor-inner-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        @keyframes rotateGlow { 100% { transform: rotate(360deg); } }
+        
+        .doctor-titles { color: var(--text-secondary); font-weight: 500; font-size: 1.1rem; margin-top: 10px; margin-bottom: 25px; }
+        .bio-text { color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
+
+        /* LAST CONTACT & LOCATIONS STYLES */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            background: var(--bg-surface);
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid var(--border-glow);
+            backdrop-filter: blur(10px);
+        }
+        .location-list li { position: relative; padding-left: 32px; margin-bottom: 18px; color: var(--text-secondary); font-size: 1.05rem; list-style: none;}
+        .location-list li i { position: absolute; left: 0; top: 4px; color: var(--accent-cyan); font-size: 1.2rem; }
+        .contact-direct-list { list-style: none; }
+        .contact-direct-list li { margin-bottom: 18px; font-size: 1.05rem; }
+        .contact-direct-list li a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .contact-direct-list li a:hover { color: var(--accent-cyan); }
+        .contact-direct-list li i { color: var(--accent-magenta); margin-right: 12px; font-size: 1.2rem; }
+
+        /* PRODUCTS SECTION STYLES */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            overflow: hidden;
+            text-align: center;
+            padding: 25px;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .product-image-box {
+            width: 100%;
+            height: 260px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #101627;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .product-image-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+        .product-card h3 { font-size: 1.4rem; margin-bottom: 12px; letter-spacing: 0.5px; color: #fff; }
+        .product-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+        
+        .btn-product {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-product:hover {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.2);
+        }
+        .product-card:hover .product-image-box img { transform: scale(1.08); }
+
+        /* MACHINES & GALLERY STYLES */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .gallery-frame {
+            position: relative; height: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px; overflow: hidden;
+            background: #101627; transition: 0.4s;
+        }
+        .gallery-frame img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(5, 8, 17, 0.9) 0%, rgba(5, 8, 17, 0.2) 70%);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 25px;
+        }
+        .gallery-overlay i { font-size: 1.8rem; color: var(--accent-cyan); margin-bottom: 8px; }
+        .gallery-overlay span { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
+        .gallery-frame:hover { transform: translateY(-10px); border-color: var(--accent-cyan); }
+        .gallery-frame:hover img { transform: scale(1.1); }
+
+        /* DYNAMIC REVIEWS SECTION STYLES */
+        .reviews-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .reviews-display-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+        .review-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            padding: 25px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+        .review-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .reviewer-name { font-weight: 700; font-size: 1.1rem; color: #fff; }
+        .stars-container { color: #ffb800; font-size: 0.9rem; }
+        .review-card p { color: var(--text-secondary); line-height: 1.5; font-size: 0.95rem; }
+        
+        .review-form-panel {
+            background: rgba(13, 20, 38, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 24px;
+        }
+        .star-rating-selector {
+            display: flex;
+            gap: 10px;
+            font-size: 1.6rem;
+            color: rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .star-rating-selector i.active {
+            color: #ffb800;
+            text-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+        }
+        textarea {
+            width: 100%; padding: 18px; background: rgba(5, 8, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px;
+            color: #fff; resize: none; height: 110px; font-family: inherit;
+        }
+        textarea:focus { border-color: var(--accent-cyan); outline: none; }
+
+        /* BOOKING APPLICATION STYLES */
+        .appointment-section { padding: 100px 8%; background: rgba(10, 16, 32, 0.3); }
+        .booking-glass-panel {
+            background: rgba(13, 20, 38, 0.65); backdrop-filter: blur(20px);
+            padding: 50px; border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%; max-width: 800px; margin: 0 auto; text-align: center;
+        }
+        form { display: flex; flex-direction: column; gap: 25px; margin-top: 35px; }
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        input, select {
+            width: 100%; padding: 18px 24px; background: rgba(5, 8, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; color: #fff;
+        }
+        input:focus, select:focus { border-color: var(--accent-cyan); outline: none; }
+        select option { background: #050811; }
+        
+        .btn-submit {
+            padding: 18px; background: var(--accent-gradient); color: white;
+            border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.4); }
+        .form-feedback { margin-top: 20px; font-weight: 600; }
+
+        footer { background: #02040a; padding: 40px 8%; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.02); }
+        footer p { color: var(--text-secondary); }
+        .brand-tag { margin-top: 15px; color: var(--accent-cyan) !important; font-weight: 700; font-size: 0.85rem; }
+
+        @media (max-width: 1200px) {
+            .about-wrapper { grid-template-columns: 1fr; gap: 40px; }
+            .doctor-neon-frame { max-width: 450px; margin: 0 auto; height: 450px; }
+        }
+        @media (max-width: 992px) {
+            .locations-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-wrapper { grid-template-columns: 1fr; gap: 50px; }
+            .hero-content { text-align: center; }
+            .hero-content h1 { font-size: 3.2rem; }
+            .reviews-wrapper { grid-template-columns: 1fr; gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 5%; }
+            .nav-links { display: none; }
+            .input-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="navbar">
+        <a href="#home" class="logo">Derm<span>Aura</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="#services" class="nav-item">Expertise</a></li>
+            <li><a href="#about" class="nav-item">About Doctor</a></li>
+            <li><a href="#products" class="nav-item">Products</a></li>
+            <li><a href="#machines" class="nav-item">Machines</a></li>
+            <li><a href="#reviews" class="nav-item">Reviews</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+            <li>
+                <div class="cart-icon-wrapper" onclick="alert('Opening secure medical checkout ledger...')">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+            </li>
+            <li><a href="#booking" class="btn-nav">Book Slot</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="hero-wrapper">
+            <div class="hero-content">
+                <span class="badge">Elite Aesthetics Clinic</span>
+                <h1>Next-Gen Skin Solutions For A <span>Radiant Glow</span></h1>
+                <p>Welcome to DermAura. We combine laser precision and advanced medicine to reconstruct skin health from the deep cellular levels.</p>
+                <a href="#booking" class="btn-primary">Initialize Appointment</a>
+            </div>
+            <div class="hero-display-box">
+                <img src="image1.jpg" alt="Clinic Hero Feature Visual">
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERT IN SECTION -->
+    <section id="services">
+        <h2 class="section-title">Expert <span>In</span></h2>
+        <p class="section-subtitle">Explore our modern premium dermatology programs. Click any box to lock it directly inside the booking menu.</p>
+        
+        <div class="expert-services-grid">
+            <!-- Box 1: Hair Transplant -->
+            <div class="expert-card" onclick="selectServiceViaCard('Hair Transplant')">
+                <i class="fa-solid fa-scissors"></i>
+                <h3>Hair Transplant</h3>
+                <p>Advanced follicle restoration techniques designed for natural density, strong roots, and seamless hair growth lines.</p>
+            </div>
+
+            <!-- Box 2: Cosmetics Surgery -->
+            <div class="expert-card" onclick="selectServiceViaCard('Cosmetics Surgery')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Cosmetics Surgery</h3>
+                <p>High-precision aesthetic procedures sculpted carefully to refine facial symmetry and enhance structural contours.</p>
+            </div>
+
+            <!-- Box 3: Plastic Surgery -->
+            <div class="expert-card" onclick="selectServiceViaCard('Plastic Surgery')">
+                <i class="fa-solid fa-kit-medical"></i>
+                <h3>Plastic Surgery</h3>
+                <p>Reconstructive medical solutions focused on tissue repair, scar revision, and recovering healthy profile dynamics.</p>
+            </div>
+
+            <!-- Box 4: Aesthetic Treatments -->
+            <div class="expert-card" onclick="selectServiceViaCard('Aesthetic Treatments')">
+                <i class="fa-solid fa-sparkles"></i>
+                <h3>Aesthetic Treatments</h3>
+                <p>Non-invasive skin therapies utilizing advanced laser tech and custom serums to unlock an absolute youthful glow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT DOCTOR SECTION -->
+    <section id="about">
+        <h2 class="section-title" style="margin-bottom: 50px;">Medical <span>Expert Profile</span></h2>
+        
+        <div class="about-wrapper">
+            <!-- Left Side: Single Premium Neon Image Frame -->
+            <div class="doctor-images-container">
+                <div class="doctor-neon-frame">
+                    <div class="doctor-inner-box">
+                        <img src="image1.jpg" alt="DR YASIR MUNIR - Profile">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side: Professional Info Bio -->
+            <div class="about-content">
+                <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -0.5px;">DR YASIR MUNIR</h2>
+                <div class="doctor-titles">MBBS - FCPS (Plastic Surgery) | Member of AARM | ABAMS Aesthetic Practitioner</div>
+                <p class="bio-text">
+                    Dr. Yasir Munir is a premier clinical expert specializing in elite tissue transformation and non-invasive aesthetic upgrades. Deploying state-of-the-art global equipment, his surgical precision offers patients customized structural enhancement tracks that secure permanent confidence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products">
+        <h2 class="section-title">Clinical <span>Products</span></h2>
+        <p class="section-subtitle">Premium medical-grade formulas designed to support skin recovery post-treatment.</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="product1.jpg" alt="Clinical Product 1">
+                </div>
+                <h3>DermAura Hydrating Serum</h3>
+                <p>Advanced hydrating serum formulated to lock moisture and restore skin elasticity.</p>
+                <button class="btn-product" onclick="addToCart('DermAura Hydrating Serum')">Add To Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="product2.jpg" alt="Clinical Product 2">
+                </div>
+                <h3>Cellular Repair Cream</h3>
+                <p>Deep skin regeneration cream built to repair tissue texture and boost natural glow.</p>
+                <button class="btn-product" onclick="addToCart('Cellular Repair Cream')">Add To Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLINICAL MACHINES SECTION -->
+    <section id="machines">
+        <h2 class="section-title">Clinical <span>Machines</span></h2>
+        <p class="section-subtitle">We deploy international cyber-grade equipment to secure maximum treatment safety and absolute skin efficiency.</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-frame">
+                <img src="machine1.jpg" alt="Laser Resurfacing System">
+                <div class="gallery-overlay"><i class="fa-solid fa-microscope"></i><span>Machine 1</span></div>
+            </div>
+            <div class="gallery-frame">
+                <img src="machine2.jpg" alt="Cellular Reconstruction Setup">
+                <div class="gallery-overlay"><i class="fa-solid fa-gear"></i><span>Machine 2</span></div>
+            </div>
+            <div class="gallery-frame">
+                <img src="machine3.jpg" alt="Advanced Extraction Tool">
+                <div class="gallery-overlay"><i class="fa-solid fa-bolt"></i><span>Machine 3</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS / TESTIMONIALS SECTION -->
+    <section id="reviews">
+        <h2 class="section-title">Client <span>Reviews</span></h2>
+        <p class="section-subtitle">Read live testimonials from our clients or write your custom healing feedback in real-time.</p>
+        
+        <div class="reviews-wrapper">
+            <!-- Left Side: Interactive Reviews Stream -->
+            <div class="reviews-display-pane" id="reviewsContainer">
+                <!-- Sample Review 1 -->
+                <div class="review-card">
+                    <div class="review-card-header">
+                        <span class="reviewer-name">Ahmad Khan</span>
+                        <div class="stars-container"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <p>"Amazing hair transplant experience! Dr. Yasir Munir explained everything so professionally. The results look totally natural."</p>
+                </div>
+                <!-- Sample Review 2 -->
+                <div class="review-card">
+                    <div class="review-card-header">
+                        <span class="reviewer-name">Sana Ahmed</span>
+                        <div class="stars-container"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                    </div>
+                    <p>"The laser aesthetic treatment made my face incredibly glowing. Truly premium infrastructure here in Swat!"</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Feedback Processing Ledger -->
+            <div class="review-form-panel">
+                <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: var(--accent-cyan);">Write Feedback</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Submit your ratings directly to feed our aesthetic dashboard ledger grid.</p>
+                
+                <form id="reviewForm" style="margin-top: 0; gap: 15px;">
+                    <input type="text" id="reviewerNameInput" placeholder="Your Display Name" required>
+                    <div>
+                        <label style="font-size: 0.85rem; color: var(--text-secondary); display:block; margin-bottom: 8px;">Select Skin Tier Satisfaction Rating:</label>
+                        <div class="star-rating-selector" id="starSelector">
+                            <i class="fa-solid fa-star active" data-stars="1"></i>
+                            <i class="fa-solid fa-star active" data-stars="2"></i>
+                            <i class="fa-solid fa-star active" data-stars="3"></i>
+                            <i class="fa-solid fa-star active" data-stars="4"></i>
+                            <i class="fa-solid fa-star active" data-stars="5"></i>
+                        </div>
+                    </div>
+                    <textarea id="reviewTextInput" placeholder="Type your honest experience post clinical procedures..." required></textarea>
+                    <button type="submit" class="btn-submit" style="padding: 14px;">Inject Feedback Into System</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTATION BOOKING SECTION -->
+    <div class="appointment-section" id="booking">
+        <div class="booking-glass-panel">
+            <h2 class="section-title" style="margin-bottom: 10px;">Secure A <span>Private Slot</span></h2>
+            <p style="color: var(--text-secondary);">Fill out the secure ledger form below to dispatch your direct consultation ticket.</p>
+            
+            <form id="bookingForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Full Client Name" required>
+                    <input type="email" id="email" placeholder="Secure Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="phone" placeholder="Active Contact Line" required>
+                    <select id="service" required>
+                        <option value="" disabled selected>Select Specialty Interested</option>
+                        <option value="Hair Transplant">Hair Transplant</option>
+                        <option value="Cosmetics Surgery">Cosmetics Surgery</option>
+                        <option value="Plastic Surgery">Plastic Surgery</option>
+                        <option value="Aesthetic Treatments">Aesthetic Treatments</option>
+                    </select>
+                </div>
+                <input type="date" id="date" required>
+                <button type="submit" class="btn-submit">Dispatch Booking Request</button>
+            </form>
+            <div id="formFeedback" class="form-feedback"></div>
+        </div>
+    </div>
+
+    <!-- CONTACT & LOCATIONS SECTION -->
+    <section id="contact" style="padding-top: 80px;">
+        <h2 class="section-title">Clinics <span>& Contact Hub</span></h2>
+        <p class="section-subtitle">Find our premium networks and direct support desks strategically situated for swift access.</p>
+        
+        <div class="locations-grid">
+            <!-- Left Grid: Clinics List -->
+            <div>
+                <h3 style="margin-bottom: 25px; font-size: 1.5rem; color: var(--accent-cyan);">Our Clinical Networks</h3>
+                <ul class="location-list">
+                    <li><i class="fa-solid fa-location-dot"></i> <strong>City Centre Qambar:</strong> Swat</li>
+                    <li><i class="fa-solid fa-location-dot"></i> <strong>Royal Imperial Hospital:</strong> Swat</li>
+                    <li><i class="fa-solid fa-location-dot"></i> <strong>Thor Deri:</strong> Swabi</li>
+                    <li><i class="fa-solid fa-location-dot"></i> <strong>Talang Churkhai Road:</strong> Kota, Swat</li>
+                </ul>
+            </div>
+            
+            <!-- Right Grid: Contact Hub -->
+            <div>
+                <h3 style="margin-bottom: 25px; font-size: 1.5rem; color: var(--accent-magenta);">Direct Channels</h3>
+                <ul class="contact-direct-list">
+                    <li><i class="fa-solid fa-phone"></i> Phone Line: <br><a href="tel:+923042120255" style="margin-top: 5px; display: inline-block;">+92 304 2120255</a></li>
+                    <li><i class="fa-solid fa-envelope"></i> Secure Email: <br><a href="mailto:dryasirmunirskincareclinc@gmail.com" style="margin-top: 5px; display: inline-block;">dryasirmunirskincareclinc@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Branding Footer -->
+    <footer>
+        <p>&copy; 2026 DermAura Clinic. All Rights Reserved.</p>
+        <p class="brand-tag">(Build by Afshan)</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT ARCHITECTURE -->
+    <script>
+        // 1. CARTS UTILITY MECHANISM
+        let currentCartItems = 0;
+        function addToCart(productName) {
+            currentCartItems++;
+            document.getElementById('cartCount').innerText = currentCartItems;
+            alert(`"${productName}" successfully added to your clinic prescription bag!`);
+        }
+
+        // 2. CARD TO BOOKING LINK FILTER
+        function selectServiceViaCard(specialtyName) {
+            const selectElement = document.getElementById('service');
+            selectElement.value = specialtyName;
+            // Smooth navigate down to book form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            // Visual prompt highlight border flash effect
+            selectElement.style.borderColor = '#ff007f';
+            setTimeout(() => { selectElement.style.borderColor = 'rgba(255, 255, 255, 0.08)'; }, 1200);
+        }
+
+        // 3. INTERACTIVE STAR SELECTION SYSTEM
+        let globallySelectedStars = 5;
+        const starIcons = document.querySelectorAll('#starSelector i');
+        
+        starIcons.forEach(icon => {
+            icon.addEventListener('click', function() {
+                globallySelectedStars = parseInt(this.getAttribute('data-stars'));
+                starIcons.forEach((star, index) => {
+                    if (index < globallySelectedStars) {
+                        star.classList.add('active');
+                        star.classList.replace('fa-regular', 'fa-solid');
+                    } else {
+                        star.classList.remove('active');
+                        star.classList.replace('fa-solid', 'fa-regular');
+                    }
+                });
+            });
+        });
+
+        // 4. LIVE REVIEW INJECTION IN FLOW
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const reviewerName = document.getElementById('reviewerNameInput').value;
+            const reviewText = document.getElementById('reviewTextInput').value;
+            const reviewsContainer = document.getElementById('reviewsContainer');
+
+            // Generate stars HTML block
+            let starsHtml = '';
+            for(let i=1; i<=5; i++) {
+                if(i <= globallySelectedStars) starsHtml += '<i class="fa-solid fa-star"></i>';
+                else starsHtml += '<i class="fa-regular fa-star"></i>';
+            }
+
+            // Construct new clean node structure
+            const newCard = document.createElement('div');
+            newCard.className = 'review-card';
+            newCard.style.border = '1px solid var(--accent-cyan)';
+            newCard.innerHTML = `
+                <div class="review-card-header">
+                    <span class="reviewer-name">${reviewerName}</span>
+                    <div class="stars-container">${starsHtml}</div>
+                </div>
+                <p>"${reviewText}"</p>
+            `;
+
+            // Prepends live to layout container top
+            reviewsContainer.insertBefore(newCard, reviewsContainer.firstChild);
+            
+            // Clear inputs reset interface
+            document.getElementById('reviewerNameInput').value = '';
+            document.getElementById('reviewTextInput').value = '';
+            alert('Your review injected successfully into DermAura terminal cloud!');
+        });
+
+        // 5. APPOINTMENT FORM DISPATCH
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const feedback = document.getElementById('formFeedback');
+
+            if(name && service) {
+                feedback.style.color = '#00f2fe';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Allocation Successful! Request for ${service} processed for ${name}.`;
+                document.getElementById('bookingForm').reset();
+            } else {
+                feedback.style.color = '#ff007f';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Error registering client details.`;
+            }
+        });
+
+        // 6. SCROLL NAVIGATION TRACKING HIGHLIGHT
+        const sections = document.querySelectorAll('section, .appointment-section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let currentActive = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 180) {
+                    currentActive = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentActive}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
